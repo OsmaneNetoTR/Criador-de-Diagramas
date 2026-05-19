@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "required": ["type", "classes"],
+  "properties": {
+    "type": { "const": "class" },
+    "title": { "type": "string" },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "stereotype": { "type": "string" },
+          "isAbstract": { "type": "boolean", "default": false },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "visibility": { "type": "string", "enum": ["+", "-", "#", "~"], "default": "-" },
+                "name": { "type": "string" },
+                "type": { "type": "string" },
+                "isStatic": { "type": "boolean", "default": false }
+              }
+            }
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "visibility": { "type": "string", "enum": ["+", "-", "#", "~"], "default": "+" },
+                "name": { "type": "string" },
+                "params": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": { "type": "string" },
+                      "type": { "type": "string" }
+                    }
+                  }
+                },
+                "return": { "type": "string" },
+                "isAbstract": { "type": "boolean", "default": false },
+                "isStatic": { "type": "boolean", "default": false }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "from", "to"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["association", "aggregation", "composition", "inheritance", "dependency", "realization"]
+          },
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "label": { "type": "string" },
+          "fromMultiplicity": { "type": "string" },
+          "toMultiplicity": { "type": "string" }
+        }
+      }
+    }
+  }
+}

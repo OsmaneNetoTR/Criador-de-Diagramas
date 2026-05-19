@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "required": ["type", "nodes", "edges"],
+  "properties": {
+    "type": { "const": "activity" },
+    "title": { "type": "string" },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["initial", "final", "action", "decision", "merge", "fork", "join"]
+          },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "swimlanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "nodes"],
+        "properties": {
+          "name": { "type": "string" },
+          "nodes": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

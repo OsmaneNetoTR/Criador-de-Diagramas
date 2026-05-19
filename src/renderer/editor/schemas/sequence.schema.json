@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "required": ["type", "lifelines", "messages"],
+  "properties": {
+    "type": { "const": "sequence" },
+    "title": { "type": "string" },
+    "lifelines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "kind": { "type": "string", "enum": ["object", "actor"], "default": "object" }
+        }
+      }
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "label"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "label": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["sync", "async", "return", "create", "destroy"],
+            "default": "sync"
+          }
+        }
+      }
+    },
+    "fragments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "start", "end"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["alt", "opt", "loop", "par", "break", "critical"]
+          },
+          "label": { "type": "string" },
+          "start": { "type": "integer" },
+          "end": { "type": "integer" },
+          "elseLabel": { "type": "string" },
+          "elseStart": { "type": "integer" }
+        }
+      }
+    }
+  }
+}

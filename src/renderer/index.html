@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criador de Diagramas UML</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/form.css">
+  <link rel="stylesheet" href="styles/diagrams.css">
+</head>
+<body>
+  <div id="toolbar">
+    <div class="toolbar-group">
+      <button id="btn-new" title="Novo Diagrama (Ctrl+N)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M3 1h7l3 3v9a1 1 0 01-1 1H3a1 1 0 01-1-1V2a1 1 0 011-1zm6.5 0v3.5H13"/>
+        </svg>
+        Novo
+      </button>
+      <button id="btn-open" title="Abrir (Ctrl+O)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M1 3.5A1.5 1.5 0 012.5 2h3.879a1.5 1.5 0 011.06.44l1.122 1.12A1.5 1.5 0 009.62 4H13.5A1.5 1.5 0 0115 5.5v0a.5.5 0 01-.41.492l-1.09.156-2 7H1V3.5z"/>
+        </svg>
+        Abrir
+      </button>
+      <button id="btn-save" title="Salvar (Ctrl+S)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M2 1h9.586L14 3.414V13a1 1 0 01-1 1H2a1 1 0 01-1-1V2a1 1 0 011-1zm3 0v4h5V1H5zm3 8a2 2 0 100 4 2 2 0 000-4z"/>
+        </svg>
+        Salvar
+      </button>
+    </div>
+    <div class="toolbar-separator"></div>
+    <div class="toolbar-group">
+      <select id="template-select" title="Carregar template">
+        <option value="">-- Selecionar Template --</option>
+        <option value="class">Diagrama de Classes</option>
+        <option value="usecase">Diagrama de Caso de Uso</option>
+        <option value="sequence">Diagrama de Sequencia</option>
+        <option value="activity">Diagrama de Atividades</option>
+        <option value="component">Diagrama de Componentes</option>
+      </select>
+    </div>
+    <div class="toolbar-separator"></div>
+    <div class="toolbar-group">
+      <button id="btn-export-png" title="Exportar PNG (Ctrl+E)">PNG</button>
+      <button id="btn-export-svg" title="Exportar SVG">SVG</button>
+      <button id="btn-export-pdf" title="Exportar PDF">PDF</button>
+    </div>
+    <div class="toolbar-right">
+      <button id="btn-docs" title="Documentação de schemas JSON">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 3a1 1 0 110 2 1 1 0 010-2zm-1 3h2v5H7V7z"/>
+        </svg>
+        Schemas
+      </button>
+      <span id="status-bar" class="status-ok">Pronto</span>
+    </div>
+  </div>
+
+  <!-- Modal de documentação -->
+  <div id="docs-modal" class="docs-overlay hidden">
+    <div class="docs-container">
+      <div class="docs-header">
+        <div class="docs-header-left">
+          <span class="docs-title">Schemas JSON — Diagramas UML</span>
+          <span class="docs-subtitle">Cole o prompt abaixo em qualquer IA para gerar diagramas válidos</span>
+        </div>
+        <button type="button" id="docs-close" class="docs-close">×</button>
+      </div>
+      <div class="docs-tabs">
+        <button type="button" class="docs-tab active" data-tab="intro">Geral</button>
+        <button type="button" class="docs-tab" data-tab="class">Classes</button>
+        <button type="button" class="docs-tab" data-tab="usecase">Caso de Uso</button>
+        <button type="button" class="docs-tab" data-tab="sequence">Sequência</button>
+        <button type="button" class="docs-tab" data-tab="activity">Atividades</button>
+        <button type="button" class="docs-tab" data-tab="component">Componentes</button>
+      </div>
+      <div class="docs-body" id="docs-body"></div>
+      <div class="docs-footer">
+        <span class="docs-footer-hint">O prompt completo instrui a IA a fazer perguntas antes de gerar</span>
+        <button type="button" id="docs-copy-prompt">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M4 2h7l3 3v9H4V2zm5 0v3h3M2 4v10h9"/>
+          </svg>
+          Copiar prompt completo para IA
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="main-container">
+    <div id="form-panel">
+      <div id="form-header">
+        <span>Formulário</span>
+        <select id="form-type-select" title="Tipo de diagrama">
+          <option value="class">Classes</option>
+          <option value="usecase">Caso de Uso</option>
+          <option value="sequence">Sequência</option>
+          <option value="activity">Atividades</option>
+          <option value="component">Componentes</option>
+        </select>
+      </div>
+      <div id="form-container"></div>
+    </div>
+    <div id="divider-form"></div>
+    <div id="editor-panel">
+      <div id="editor-header">
+        <span>Editor JSON</span>
+        <div class="editor-tabs">
+          <button class="tab active" data-lang="json" type="button">JSON</button>
+          <button class="tab" data-lang="yaml" type="button">YAML</button>
+        </div>
+      </div>
+      <div id="editor-container"></div>
+    </div>
+    <div id="divider"></div>
+    <div id="preview-panel">
+      <div id="preview-header">
+        <span id="diagram-title">Preview</span>
+        <div class="zoom-controls">
+          <button id="btn-zoom-out" title="Diminuir Zoom">-</button>
+          <span id="zoom-level">100%</span>
+          <button id="btn-zoom-in" title="Aumentar Zoom">+</button>
+          <button id="btn-zoom-fit" title="Ajustar ao painel">Ajustar</button>
+        </div>
+      </div>
+      <div id="preview-container">
+        <div id="preview-svg-wrapper">
+          <div id="preview-content"></div>
+        </div>
+        <div id="error-overlay" class="hidden">
+          <div id="error-icon">!</div>
+          <div id="error-message"></div>
+          <button type="button" id="error-copy" title="Copiar erro">&#x1F4CB;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "required": ["type", "usecases"],
+  "properties": {
+    "type": { "const": "usecase" },
+    "title": { "type": "string" },
+    "system": { "type": "string" },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "kind": { "type": "string", "enum": ["primary", "secondary"], "default": "primary" }
+        }
+      }
+    },
+    "usecases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["association", "include", "extend", "generalization"]
+          },
+          "actor": { "type": "string" },
+          "usecase": { "type": "string" },
+          "from": { "type": "string" },
+          "to": { "type": "string" }
+        }
+      }
+    }
+  }
+}

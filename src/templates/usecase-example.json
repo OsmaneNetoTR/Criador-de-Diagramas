@@ -1,0 +1,27 @@
+{
+  "type": "usecase",
+  "title": "Sistema de Vendas Online",
+  "system": "Sistema de Vendas",
+  "actors": [
+    { "name": "Cliente", "kind": "primary" },
+    { "name": "Administrador", "kind": "primary" },
+    { "name": "Sistema de Pagamento", "kind": "secondary" }
+  ],
+  "usecases": [
+    { "id": "uc1", "name": "Realizar Compra" },
+    { "id": "uc2", "name": "Processar Pagamento" },
+    { "id": "uc3", "name": "Gerenciar Produtos" },
+    { "id": "uc4", "name": "Consultar Catalogo" },
+    { "id": "uc5", "name": "Aplicar Cupom" },
+    { "id": "uc6", "name": "Gerar Relatorio" }
+  ],
+  "relationships": [
+    { "type": "association", "actor": "Cliente", "usecase": "uc1" },
+    { "type": "association", "actor": "Cliente", "usecase": "uc4" },
+    { "type": "association", "actor": "Administrador", "usecase": "uc3" },
+    { "type": "association", "actor": "Administrador", "usecase": "uc6" },
+    { "type": "association", "actor": "Sistema de Pagamento", "usecase": "uc2" },
+    { "type": "include", "from": "uc1", "to": "uc2" },
+    { "type": "extend", "from": "uc5", "to": "uc1" }
+  ]
+}

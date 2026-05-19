@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "required": ["type", "components"],
+  "properties": {
+    "type": { "const": "component" },
+    "title": { "type": "string" },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "stereotype": { "type": "string" },
+          "interfaces": {
+            "type": "object",
+            "properties": {
+              "provided": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "required": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "interface": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "components"],
+        "properties": {
+          "name": { "type": "string" },
+          "components": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

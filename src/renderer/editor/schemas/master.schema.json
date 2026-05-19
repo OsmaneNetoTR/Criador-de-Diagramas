@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Diagrama UML",
+  "description": "Schema para definicao de diagramas UML via JSON",
+  "oneOf": [
+    { "$ref": "class.schema.json" },
+    { "$ref": "usecase.schema.json" },
+    { "$ref": "sequence.schema.json" },
+    { "$ref": "activity.schema.json" },
+    { "$ref": "component.schema.json" }
+  ]
+}

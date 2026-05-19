@@ -1,0 +1,56 @@
+{
+  "type": "component",
+  "title": "Arquitetura do Sistema Web",
+  "components": [
+    {
+      "name": "Frontend React",
+      "interfaces": {
+        "provided": [],
+        "required": ["API REST"]
+      }
+    },
+    {
+      "name": "API Gateway",
+      "interfaces": {
+        "provided": ["API REST", "WebSocket"],
+        "required": ["Servico de Autenticacao", "Servico de Pedidos"]
+      }
+    },
+    {
+      "name": "Servico de Autenticacao",
+      "interfaces": {
+        "provided": ["Servico de Autenticacao"],
+        "required": ["Banco de Dados"]
+      }
+    },
+    {
+      "name": "Servico de Pedidos",
+      "interfaces": {
+        "provided": ["Servico de Pedidos"],
+        "required": ["Banco de Dados", "Fila de Mensagens"]
+      }
+    },
+    {
+      "name": "Banco de Dados PostgreSQL",
+      "interfaces": {
+        "provided": ["Banco de Dados"],
+        "required": []
+      }
+    },
+    {
+      "name": "RabbitMQ",
+      "interfaces": {
+        "provided": ["Fila de Mensagens"],
+        "required": []
+      }
+    }
+  ],
+  "connections": [
+    { "from": "Frontend React", "interface": "API REST", "to": "API Gateway" },
+    { "from": "API Gateway", "interface": "Servico de Autenticacao", "to": "Servico de Autenticacao" },
+    { "from": "API Gateway", "interface": "Servico de Pedidos", "to": "Servico de Pedidos" },
+    { "from": "Servico de Autenticacao", "interface": "Banco de Dados", "to": "Banco de Dados PostgreSQL" },
+    { "from": "Servico de Pedidos", "interface": "Banco de Dados", "to": "Banco de Dados PostgreSQL" },
+    { "from": "Servico de Pedidos", "interface": "Fila de Mensagens", "to": "RabbitMQ" }
+  ]
+}

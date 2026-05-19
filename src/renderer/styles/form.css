@@ -1,0 +1,424 @@
+#form-panel {
+  width: 280px;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+#form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-secondary);
+  height: 32px;
+  flex-shrink: 0;
+}
+
+#form-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+}
+
+#form-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+#form-container::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+#form-container::-webkit-scrollbar-thumb {
+  background: var(--bg-surface);
+  border-radius: 3px;
+}
+
+#form-container::-webkit-scrollbar-thumb:hover {
+  background: var(--bg-hover);
+}
+
+#form-type-select {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 11px;
+  height: 24px;
+  cursor: pointer;
+}
+
+#form-type-select:hover {
+  border-color: var(--accent);
+}
+
+/* ── Seções ─────────────────────────────────────────── */
+
+.form-section {
+  margin-bottom: 12px;
+}
+
+.form-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.form-section-title > span:first-child {
+  flex: 1;
+}
+
+.form-section-count {
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: normal;
+  padding: 1px 6px;
+  border-radius: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+  flex-shrink: 0;
+}
+
+/* ── Campos ──────────────────────────────────────────── */
+
+.form-field {
+  margin-bottom: 6px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--accent);
+}
+
+.form-field input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* ── Cards ───────────────────────────────────────────── */
+
+.form-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+  margin-bottom: 6px;
+  position: relative;
+  transition: border-color 0.15s;
+}
+
+.form-card:focus-within {
+  border-color: rgba(137, 180, 250, 0.35);
+}
+
+.form-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.form-card-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+}
+
+/* ── Linhas inline ───────────────────────────────────── */
+
+.form-row {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  margin-bottom: 4px;
+}
+
+.form-row .form-field {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.form-row .form-field.small {
+  flex: 0 0 60px;
+}
+
+.form-row .form-field.medium {
+  flex: 0 0 80px;
+}
+
+/* ── Botões ──────────────────────────────────────────── */
+
+.btn-add {
+  background: transparent;
+  color: var(--accent);
+  border: 1px dashed var(--border);
+  border-radius: 3px;
+  padding: 5px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  transition: all 0.15s;
+  display: block;
+}
+
+.btn-add:hover {
+  background: rgba(137, 180, 250, 0.1);
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.btn-remove {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 2px;
+  line-height: 1;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+
+.btn-remove:hover {
+  color: var(--error);
+}
+
+/* ── Sub-seções (atributos, métodos, interfaces) ─────── */
+
+.form-sub-section {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.form-sub-title {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.form-sub-item {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.form-sub-item input,
+.form-sub-item select {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 2px 4px;
+  font-size: 11px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-sub-item input:focus,
+.form-sub-item select:focus {
+  border-color: var(--accent);
+}
+
+.form-sub-item input {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-sub-item select {
+  width: 44px;
+  flex-shrink: 0;
+}
+
+.form-sub-item .btn-remove {
+  font-size: 12px;
+}
+
+/* ── Checkbox ────────────────────────────────────────── */
+
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.form-checkbox input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.form-checkbox label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+/* ── Estado vazio ────────────────────────────────────── */
+
+.form-empty-hint {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-style: italic;
+  padding: 10px 4px 6px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* ── Painel de referência de mensagens (sequência) ───── */
+
+.form-msg-ref {
+  margin: 6px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  font-size: 11px;
+}
+
+.form-msg-ref summary {
+  padding: 5px 8px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  -webkit-user-select: none;
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.form-msg-ref summary::before {
+  content: '▶';
+  font-size: 8px;
+  transition: transform 0.15s;
+  display: inline-block;
+}
+
+.form-msg-ref[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.form-msg-ref summary:hover {
+  color: var(--text-secondary);
+}
+
+.form-msg-ref-list {
+  padding: 2px 8px 8px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.form-msg-ref-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.form-msg-ref-list::-webkit-scrollbar-thumb {
+  background: var(--bg-surface);
+  border-radius: 2px;
+}
+
+.form-msg-ref-item {
+  font-family: 'Cascadia Code', 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--text-secondary);
+  padding: 2px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 1px solid transparent;
+}
+
+.form-msg-ref-item .msg-idx {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.form-msg-ref-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 10px;
+  padding: 4px 0;
+}
+
+/* ── Campos alt do fragmento ─────────────────────────── */
+
+.form-alt-fields {
+  border-top: 1px dashed var(--border);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+
+/* ── Divider redimensionável ─────────────────────────── */
+
+#divider-form {
+  width: 4px;
+  background: var(--border);
+  cursor: col-resize;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+#divider-form:hover,
+#divider-form.dragging {
+  background: var(--accent);
+}

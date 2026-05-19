@@ -1,0 +1,318 @@
+/* === Estilos compartilhados dos diagramas SVG === */
+
+.diagram-title {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  fill: #1e1e2e;
+}
+
+/* === Diagrama de Classes === */
+
+.class-box rect {
+  fill: #ffffff;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+.class-box .class-name {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  fill: #1e1e2e;
+  text-anchor: middle;
+}
+
+.class-box .class-stereotype {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 11px;
+  fill: #6c7086;
+  text-anchor: middle;
+  font-style: italic;
+}
+
+.class-box .attribute, .class-box .method {
+  font-family: 'Cascadia Code', 'Fira Code', monospace;
+  font-size: 12px;
+  fill: #313244;
+}
+
+.class-box .separator {
+  stroke: #1e1e2e;
+  stroke-width: 1;
+}
+
+.relationship-line {
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.relationship-line.dashed {
+  stroke-dasharray: 6, 4;
+}
+
+.relationship-label {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 11px;
+  fill: #45475a;
+}
+
+.multiplicity-label {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 10px;
+  fill: #6c7086;
+}
+
+/* === Diagrama de Caso de Uso === */
+
+.actor-figure line, .actor-figure circle {
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.actor-figure circle {
+  fill: #ffffff;
+}
+
+.actor-name {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 12px;
+  fill: #1e1e2e;
+  text-anchor: middle;
+}
+
+.usecase-ellipse {
+  fill: #e6f0ff;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+.usecase-label {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 12px;
+  fill: #1e1e2e;
+  text-anchor: middle;
+}
+
+.system-boundary {
+  fill: none;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+.system-boundary-label {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  fill: #1e1e2e;
+}
+
+.stereotype-label {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 10px;
+  fill: #6c7086;
+  font-style: italic;
+  text-anchor: middle;
+}
+
+/* === Diagrama de Sequencia === */
+
+.lifeline-box rect {
+  fill: #e6f0ff;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+.lifeline-box text {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 12px;
+  fill: #1e1e2e;
+  text-anchor: middle;
+  font-weight: 600;
+}
+
+.lifeline-line {
+  stroke: #1e1e2e;
+  stroke-width: 1;
+  stroke-dasharray: 6, 4;
+}
+
+.activation-box {
+  fill: #f0f0ff;
+  stroke: #1e1e2e;
+  stroke-width: 1;
+}
+
+.message-line {
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+.message-line.async {
+  stroke-dasharray: none;
+}
+
+.message-line.return {
+  stroke-dasharray: 6, 4;
+}
+
+.message-label {
+  font-family: 'Cascadia Code', 'Fira Code', monospace;
+  font-size: 11px;
+  fill: #1e1e2e;
+}
+
+.fragment-box {
+  fill: rgba(230, 240, 255, 0.3);
+  stroke: #6c7086;
+  stroke-width: 1;
+}
+
+.fragment-label {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  fill: #1e1e2e;
+}
+
+/* === Diagrama de Atividades === */
+
+.action-node rect {
+  fill: #e6f0ff;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+  rx: 10;
+  ry: 10;
+}
+
+.action-label {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 12px;
+  fill: #1e1e2e;
+  text-anchor: middle;
+}
+
+.decision-node polygon {
+  fill: #fff9e6;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+.initial-node circle {
+  fill: #1e1e2e;
+}
+
+.final-node .outer {
+  fill: none;
+  stroke: #1e1e2e;
+  stroke-width: 2;
+}
+
+.final-node .inner {
+  fill: #1e1e2e;
+}
+
+.fork-join rect {
+  fill: #1e1e2e;
+}
+
+.edge-line {
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.edge-label {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 10px;
+  fill: #6c7086;
+}
+
+.swimlane-border {
+  stroke: #cdd6f4;
+  stroke-width: 1;
+  stroke-dasharray: 8, 4;
+}
+
+.swimlane-header {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  fill: #45475a;
+}
+
+/* === Diagrama de Componentes === */
+
+.component-box rect {
+  fill: #f0fff0;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+.component-icon rect {
+  fill: #f0fff0;
+  stroke: #1e1e2e;
+  stroke-width: 1;
+}
+
+.component-name {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  fill: #1e1e2e;
+  text-anchor: middle;
+}
+
+.interface-provided circle {
+  fill: #ffffff;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+.interface-required path {
+  fill: none;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+.interface-label {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 10px;
+  fill: #45475a;
+  text-anchor: middle;
+}
+
+.connector-line {
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+/* === Setas (markers) === */
+
+.arrowhead {
+  fill: #1e1e2e;
+}
+
+.arrowhead-open {
+  fill: none;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+.diamond-filled {
+  fill: #1e1e2e;
+}
+
+.diamond-empty {
+  fill: #ffffff;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}
+
+.triangle-empty {
+  fill: #ffffff;
+  stroke: #1e1e2e;
+  stroke-width: 1.5;
+}

@@ -1,0 +1,22 @@
+{
+  "type": "sequence",
+  "title": "Login do Usuario",
+  "lifelines": [
+    { "id": "user", "name": "Usuario", "kind": "actor" },
+    { "id": "ui", "name": ":TelaLogin" },
+    { "id": "ctrl", "name": ":AuthController" },
+    { "id": "db", "name": ":BancoDeDados" }
+  ],
+  "messages": [
+    { "from": "user", "to": "ui", "label": "informar(email, senha)", "type": "sync" },
+    { "from": "ui", "to": "ctrl", "label": "autenticar(email, senha)", "type": "sync" },
+    { "from": "ctrl", "to": "db", "label": "buscarUsuario(email)", "type": "sync" },
+    { "from": "db", "to": "ctrl", "label": "dadosUsuario", "type": "return" },
+    { "from": "ctrl", "to": "ctrl", "label": "validarSenha()", "type": "sync" },
+    { "from": "ctrl", "to": "ui", "label": "tokenJWT", "type": "return" },
+    { "from": "ui", "to": "user", "label": "exibirDashboard()", "type": "return" }
+  ],
+  "fragments": [
+    { "type": "alt", "label": "Credenciais validas", "start": 4, "end": 6, "elseLabel": "Credenciais invalidas", "elseStart": 6 }
+  ]
+}

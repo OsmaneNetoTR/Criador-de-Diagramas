@@ -1,0 +1,54 @@
+{
+  "type": "class",
+  "title": "Sistema de Biblioteca",
+  "classes": [
+    {
+      "name": "Biblioteca",
+      "attributes": [
+        { "visibility": "-", "name": "nome", "type": "String" },
+        { "visibility": "-", "name": "endereco", "type": "String" }
+      ],
+      "methods": [
+        { "visibility": "+", "name": "buscarLivro", "params": [{ "name": "titulo", "type": "String" }], "return": "Livro" },
+        { "visibility": "+", "name": "registrarEmprestimo", "params": [{ "name": "livro", "type": "Livro" }, { "name": "usuario", "type": "Usuario" }], "return": "Emprestimo" }
+      ]
+    },
+    {
+      "name": "Livro",
+      "attributes": [
+        { "visibility": "-", "name": "titulo", "type": "String" },
+        { "visibility": "-", "name": "isbn", "type": "String" },
+        { "visibility": "-", "name": "disponivel", "type": "boolean" }
+      ],
+      "methods": [
+        { "visibility": "+", "name": "emprestar", "params": [], "return": "boolean" },
+        { "visibility": "+", "name": "devolver", "params": [], "return": "void" }
+      ]
+    },
+    {
+      "name": "Usuario",
+      "attributes": [
+        { "visibility": "-", "name": "nome", "type": "String" },
+        { "visibility": "-", "name": "matricula", "type": "String" }
+      ],
+      "methods": [
+        { "visibility": "+", "name": "getNome", "params": [], "return": "String" }
+      ]
+    },
+    {
+      "name": "Emprestimo",
+      "attributes": [
+        { "visibility": "-", "name": "dataEmprestimo", "type": "Date" },
+        { "visibility": "-", "name": "dataDevolucao", "type": "Date" }
+      ],
+      "methods": [
+        { "visibility": "+", "name": "calcularMulta", "params": [], "return": "double" }
+      ]
+    }
+  ],
+  "relationships": [
+    { "type": "composition", "from": "Biblioteca", "to": "Livro", "label": "possui", "fromMultiplicity": "1", "toMultiplicity": "*" },
+    { "type": "association", "from": "Usuario", "to": "Emprestimo", "label": "realiza", "fromMultiplicity": "1", "toMultiplicity": "*" },
+    { "type": "association", "from": "Emprestimo", "to": "Livro", "label": "refere-se", "fromMultiplicity": "*", "toMultiplicity": "1" }
+  ]
+}
