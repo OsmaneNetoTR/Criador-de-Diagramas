@@ -28,12 +28,12 @@ var COLORS = {
 };
 
 var FONTS = {
-  componentName: 'bold 13px "Segoe UI", "Liberation Sans", Arial, sans-serif',
-  stereotype: '11px "Segoe UI", "Liberation Sans", Arial, sans-serif',
-  interfaceLabel: '10px "Segoe UI", "Liberation Sans", Arial, sans-serif',
-  connectorLabel: '11px "Segoe UI", "Liberation Sans", Arial, sans-serif',
-  packageName: 'bold 13px "Segoe UI", "Liberation Sans", Arial, sans-serif',
-  title: 'bold 18px "Segoe UI", "Liberation Sans", Arial, sans-serif'
+  componentName: "bold 13px 'Segoe UI', 'Liberation Sans', Arial, sans-serif",
+  stereotype: "11px 'Segoe UI', 'Liberation Sans', Arial, sans-serif",
+  interfaceLabel: "10px 'Segoe UI', 'Liberation Sans', Arial, sans-serif",
+  connectorLabel: "11px 'Segoe UI', 'Liberation Sans', Arial, sans-serif",
+  packageName: "bold 13px 'Segoe UI', 'Liberation Sans', Arial, sans-serif",
+  title: "bold 18px 'Segoe UI', 'Liberation Sans', Arial, sans-serif"
 };
 
 /**

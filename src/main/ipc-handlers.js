@@ -43,16 +43,23 @@ function registerIpcHandlers(mainWindow) {
     const result = await dialog.showSaveDialog(mainWindow, {
       filters: filters[format] || filters.png
     });
-    if (!result.canceled) {
-      if (format === 'png') {
-        const buffer = Buffer.from(data.replace(/^data:image\/png;base64,/, ''), 'base64');
+    if (result.canceled) return null;
+
+    try {
+      if (format === 'png' || format === 'pdf') {
+        const prefix = format === 'png'
+          ? 'data:image/png;base64,'
+          : 'data:application/pdf;base64,';
+        const base64 = data.replace(new RegExp('^data:[^;]+;base64,'), '');
+        const buffer = Buffer.from(base64, 'base64');
         fs.writeFileSync(result.filePath, buffer);
       } else {
         fs.writeFileSync(result.filePath, data, 'utf-8');
       }
       return result.filePath;
+    } catch (err) {
+      throw new Error(`Falha ao gravar arquivo: ${err.message}`);
     }
-    return null;
   });
 }
 

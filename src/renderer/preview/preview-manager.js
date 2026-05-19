@@ -130,6 +130,11 @@ class PreviewManager {
   }
 
   getSvgString() {
+    // Usa o SVG original gerado pelo renderer — evita artefatos do XMLSerializer
+    // (namespaces redundantes em elementos filhos que quebram exportação)
+    if (this.lastSvg) return this.lastSvg;
+
+    // Fallback: serializa do DOM se lastSvg não estiver disponível
     const svgEl = this.previewContent.querySelector('svg');
     if (!svgEl) return null;
     const serializer = new XMLSerializer();

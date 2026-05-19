@@ -26,15 +26,15 @@ const COLORS = {
 };
 
 const FONTS = {
-  className: 'bold 14px "Segoe UI", "Liberation Sans", Arial, sans-serif',
-  classNameAbstract: 'bold italic 14px "Segoe UI", "Liberation Sans", Arial, sans-serif',
-  stereotype: '12px "Segoe UI", "Liberation Sans", Arial, sans-serif',
-  attribute: '12px "Consolas", "Liberation Mono", "Courier New", monospace',
-  method: '12px "Consolas", "Liberation Mono", "Courier New", monospace',
-  methodAbstract: 'italic 12px "Consolas", "Liberation Mono", "Courier New", monospace',
-  label: '11px "Segoe UI", "Liberation Sans", Arial, sans-serif',
-  multiplicity: '11px "Segoe UI", "Liberation Sans", Arial, sans-serif',
-  title: 'bold 18px "Segoe UI", "Liberation Sans", Arial, sans-serif'
+  className: "bold 14px 'Segoe UI', 'Liberation Sans', Arial, sans-serif",
+  classNameAbstract: "bold italic 14px 'Segoe UI', 'Liberation Sans', Arial, sans-serif",
+  stereotype: "12px 'Segoe UI', 'Liberation Sans', Arial, sans-serif",
+  attribute: "12px 'Consolas', 'Liberation Mono', 'Courier New', monospace",
+  method: "12px 'Consolas', 'Liberation Mono', 'Courier New', monospace",
+  methodAbstract: "italic 12px 'Consolas', 'Liberation Mono', 'Courier New', monospace",
+  label: "11px 'Segoe UI', 'Liberation Sans', Arial, sans-serif",
+  multiplicity: "11px 'Segoe UI', 'Liberation Sans', Arial, sans-serif",
+  title: "bold 18px 'Segoe UI', 'Liberation Sans', Arial, sans-serif"
 };
 
 /**
@@ -125,8 +125,7 @@ function renderClassBox(cls, box) {
     nameY += 6;
     parts.push(
       `<text x="${x + w / 2}" y="${nameY}" text-anchor="middle" ` +
-      `fill="${COLORS.stereotypeText}" font="${FONTS.stereotype}" ` +
-      `style="font: ${FONTS.stereotype}">` +
+      `fill="${COLORS.stereotypeText}" style="font: ${FONTS.stereotype}">` +
       `${escapeXml('«' + cls.stereotype + '»')}</text>`
     );
     nameY += 18;
